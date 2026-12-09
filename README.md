@@ -1,47 +1,41 @@
-# Student & Course Management
+# YMBA Management System
 
-A Next.js App Router application with JWT authentication, role-based access, SQL/Prisma, and Docker support.
+## Project Description
+Student and Course Management System.
 
-## Features
+## Technologies Used
+- Next.js
+- TypeScript
+- PostgreSQL
+- Prisma
+- JWT Authentication
 
-- Admin and student roles with protected server routes
-- Access and refresh token cookies, bcrypt passwords, logout
-- Admin dashboard, student/course CRUD, search, pagination, course enrollment APIs
-- Student profile editing and course listing
-- Prisma migrations and seed data
-- Docker Compose deployment
+## Installation
 
-## Local setup
+1. Clone the repository
+2. Install dependencies
+3. Configure environment variables
+4. Setup the database
+5. Run database migrations
+6. Start the development server
 
-1. Copy `.env.example` to `.env`.
-2. Install dependencies: `npm install`
-3. Apply migrations: `npm run db:deploy`
-4. Seed accounts: `npm run db:seed`
-5. Start Next.js: `npm run dev`
+## Setup Commands
 
-Open `http://localhost:3000`.
+npm install
+npx prisma generate
+npx prisma migrate dev
+npm run dev
 
-The local environment uses SQLite (`prisma/dev.db`) and requires no separate database server. PostgreSQL can be restored by changing the Prisma provider and datasource for a production deployment.
+## Test Login Credentials
 
-## Docker
+Admin Email: admin@example.com
+Password: Admin123!
 
-```bash
-docker compose up --build
-```
+## API Documentation
 
-Docker Compose uses a persistent SQLite volume, applies migrations, seeds accounts, and starts the app.
+See docs/API.md
 
-## Seed accounts
-
-- Admin: `admin@example.com` / `Admin123!`
-- Student: `student@example.com` / `Student123!`
-
-Change `SEED_ADMIN_PASSWORD` before deployment. Never commit real secrets.
-
-## API documentation
-
-See [API.md](API.md) for authentication, admin, student, and enrollment endpoints.
-
-## Production
-
-Set `DATABASE_URL`, `JWT_ACCESS_SECRET`, `JWT_REFRESH_SECRET`, and `NEXT_PUBLIC_APP_URL` in the deployment environment. Replace seed and JWT placeholders before deployment.
+## Git Branch Strategy
+- main
+- develop
+- feature branches
