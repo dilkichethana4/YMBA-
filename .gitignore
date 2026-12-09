@@ -1,0 +1,11 @@
+node_modules/
+.next/
+out/
+.env
+.env.local
+*.pem
+npm-debug.log*
+.Docker.db/
+coverage/
+*.db
+*.db-journal
